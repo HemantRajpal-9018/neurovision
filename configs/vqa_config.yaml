@@ -1,0 +1,20 @@
+# Visual Question Answering Configuration
+model:
+  backbone: "clip-vit-large-patch14"
+  embedding_dim: 768
+  hidden_dim: 512
+
+symbolic:
+  enable_reasoning: true
+  max_reasoning_steps: 10
+  constraint_timeout_ms: 5000
+  use_z3: true
+
+answering:
+  max_answer_length: 50
+  confidence_threshold: 0.3
+  use_symbolic_verification: true
+
+data:
+  image_size: 336
+  max_objects: 50

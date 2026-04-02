@@ -1,0 +1,38 @@
+# Scene Graph Generation Configuration
+model:
+  backbone: "clip-vit-large-patch14"
+  detector: "yolov9"
+  relation_model: "transformer"
+  embedding_dim: 768
+
+scene_graph:
+  max_objects: 30
+  max_relations: 100
+  relation_threshold: 0.3
+  use_spatial_features: true
+  use_semantic_features: true
+
+relations:
+  spatial:
+    - above
+    - below
+    - left_of
+    - right_of
+    - in_front_of
+    - behind
+    - inside
+    - on_top_of
+    - near
+  semantic:
+    - holding
+    - wearing
+    - riding
+    - eating
+    - looking_at
+    - using
+    - part_of
+
+visualization:
+  layout: "spring"
+  node_size: 800
+  font_size: 10

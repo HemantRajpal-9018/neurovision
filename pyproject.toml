@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurovision"
+version = "0.1.0"
+description = "Neurosymbolic vision framework combining deep learning perception with symbolic reasoning"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "HemantRajpal-9018"},
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+keywords = ["neurosymbolic", "computer-vision", "symbolic-reasoning", "deep-learning", "scene-understanding"]
+dependencies = [
+    "torch>=2.0",
+    "torchvision>=0.15",
+    "numpy>=1.24",
+    "Pillow>=9.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+perception = [
+    "transformers>=4.30",
+    "open-clip-torch>=2.20",
+    "ultralytics>=8.0",
+    "segment-anything @ git+https://github.com/facebookresearch/segment-anything.git",
+]
+symbolic = [
+    "z3-solver>=4.12",
+]
+integration = [
+    "openai>=1.0",
+]
+applications = [
+    "reportlab>=4.0",
+    "jinja2>=3.1",
+]
+demo = [
+    "gradio>=4.0",
+]
+viz = [
+    "matplotlib>=3.7",
+    "networkx>=3.0",
+    "scipy>=1.10",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1",
+    "mypy>=1.5",
+]
+all = [
+    "neurovision[perception,symbolic,integration,applications,demo,viz,dev]",
+]
+
+[project.urls]
+Homepage = "https://github.com/HemantRajpal-9018/neurovision"
+Repository = "https://github.com/HemantRajpal-9018/neurovision"
+
+[tool.setuptools.packages.find]
+include = ["neurovision*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
